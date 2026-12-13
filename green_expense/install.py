@@ -55,19 +55,28 @@ def create_default_settings():
 
 
 FOOTER_BLOCK = "Green Expense Footer"
-FOOTER_HTML = """<div class="ge-footer">
-	<a href="mailto:greendigitize@gmail.com">greendigitize@gmail.com</a> by Hafiz Saqib
-</div>"""
-FOOTER_CSS = """.ge-footer {
-	text-align: center;
-	padding: 14px 0 6px;
-	font-size: 13px;
-	font-weight: 600;
-	color: #2E9E5B;
-	letter-spacing: .2px;
-}
-.ge-footer a { color: #2E9E5B; text-decoration: none; }
-.ge-footer a:hover { text-decoration: underline; }"""
+FOOTER_HTML = """<div class="gd-foot">
+	<div class="gd-line"></div>
+	<div class="gd-marquee"><div class="gd-track"><span class="gd-ar" lang="ar">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ<span class="gd-sep">۞</span>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ سُبْحَانَ اللَّهِ الْعَظِيمِ<span class="gd-sep">۞</span>يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا<span class="gd-sep">۞</span>اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</span></div></div>
+	<div class="gd-row">
+		<span>Contact: <a href="mailto:greendigitize@gmail.com">greendigitize@gmail.com</a> by <b>HAFIZ SAQIB</b></span>
+		<span class="gd-made">Made with 💝 from Pakistan</span>
+	</div>
+</div>
+"""
+FOOTER_CSS = """.gd-foot { margin-top: 16px; padding: 10px 0 2px; font-family: inherit; }
+.gd-line { height: 1px; margin-bottom: 10px; background: linear-gradient(90deg, rgba(201,162,39,0), rgba(201,162,39,.85), rgba(201,162,39,0)); }
+.gd-marquee { overflow: hidden; white-space: nowrap; width: 100%; padding: 3px 0; border: 1px solid rgba(46,158,91,.22); border-radius: 999px; }
+.gd-track { display: inline-block; padding-left: 100%; animation: gd-ltr 45s linear infinite; }
+.gd-marquee:hover .gd-track { animation-play-state: paused; }
+.gd-ar { direction: rtl; unicode-bidi: isolate; font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Segoe UI", "Arial", serif; font-size: 13.5px; line-height: 1.7; font-weight: 700; color: #15803d; }
+.gd-sep { color: #c9a227; font-size: 11px; padding: 0 16px; }
+@keyframes gd-ltr { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.gd-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 7px; font-size: 11px; color: #15803d; letter-spacing: .2px; }
+.gd-row a { color: #15803d; font-weight: 600; text-decoration: none; }
+.gd-row a:hover { text-decoration: underline; }
+.gd-made { font-weight: 600; }
+"""
 
 
 def create_footer_block():

@@ -50,6 +50,49 @@
 		return true;
 	}
 
+	// Show the module as plain "Expenses" in the desk (sidebar, dock, titles),
+	// like the native ERPNext modules. Internally it stays "Green Expenses" so it
+	// never clashes with HRMS (which owns a module called "Expenses" on v16).
+	const SHOWN = "Expenses";
+	let relabel_timer = null;
+
+	function relabel() {
+		relabel_timer = null;
+		const root = document.body;
+		if (!root) return;
+		const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+			acceptNode(node) {
+				if (!node.nodeValue || node.nodeValue.trim() !== WORKSPACE) return NodeFilter.FILTER_REJECT;
+				const el = node.parentElement;
+				if (!el || el.closest("input, textarea, [contenteditable='true'], .ql-editor, pre, code")) {
+					return NodeFilter.FILTER_REJECT;
+				}
+				return NodeFilter.FILTER_ACCEPT;
+			},
+		});
+		const nodes = [];
+		while (walker.nextNode()) nodes.push(walker.currentNode);
+		nodes.forEach((node) => (node.nodeValue = node.nodeValue.replace(WORKSPACE, SHOWN)));
+		if (document.title && document.title.indexOf(WORKSPACE) === 0) {
+			document.title = document.title.replace(WORKSPACE, SHOWN);
+		}
+	}
+
+	function schedule_relabel() {
+		if (!relabel_timer) relabel_timer = setTimeout(relabel, 60);
+	}
+
+	function watch_labels() {
+		if (!document.body) return setTimeout(watch_labels, 200);
+		new MutationObserver(schedule_relabel).observe(document.body, {
+			childList: true,
+			subtree: true,
+			characterData: true,
+		});
+		schedule_relabel();
+	}
+	watch_labels();
+
 	if (!bind()) {
 		const timer = setInterval(() => bind() && clearInterval(timer), 500);
 	}
