@@ -27,7 +27,7 @@ Record any business expense directly: rent, utilities, fuel, bank charges and so
 
 ```bash
 cd ~/frappe-bench
-bench get-app https://github.com/greendigitize/green_expense.git --branch main
+bench get-app https://github.com/greendigitize/green_expense.git
 bench --site your-site.com install-app green_expense
 bench build --app green_expense
 bench --site your-site.com clear-cache
@@ -35,17 +35,6 @@ bench restart
 ```
 
 Replace `your-site.com` with your site name (`ls sites` shows it). Then reload the browser with **Ctrl+Shift+R**.
-
-## Update
-
-```bash
-cd ~/frappe-bench/apps/green_expense
-git pull
-cd ~/frappe-bench
-bench --site your-site.com migrate
-bench build --app green_expense
-bench restart
-```
 
 ## Requirements
 

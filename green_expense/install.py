@@ -15,6 +15,7 @@ def after_migrate():
 def setup():
 	create_default_vendor()
 	create_default_settings()
+	create_footer_block()
 	fix_desktop_icon()
 	frappe.clear_cache()
 
@@ -53,6 +54,43 @@ def create_default_settings():
 		frappe.log_error(title="Green Expense: default settings")
 
 
+FOOTER_BLOCK = "Green Expense Footer"
+FOOTER_HTML = """<div class="ge-footer">
+	<a href="mailto:greendigitize@gmail.com">greendigitize@gmail.com</a> by Hafiz Saqib
+</div>"""
+FOOTER_CSS = """.ge-footer {
+	text-align: center;
+	padding: 14px 0 6px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #2E9E5B;
+	letter-spacing: .2px;
+}
+.ge-footer a { color: #2E9E5B; text-decoration: none; }
+.ge-footer a:hover { text-decoration: underline; }"""
+
+
+def create_footer_block():
+	"""Copyright / contact line at the bottom of the Green Expenses home page."""
+	try:
+		if frappe.db.exists("Custom HTML Block", FOOTER_BLOCK):
+			doc = frappe.get_doc("Custom HTML Block", FOOTER_BLOCK)
+		else:
+			doc = frappe.new_doc("Custom HTML Block")
+			doc.name = FOOTER_BLOCK
+		doc.html = FOOTER_HTML
+		doc.style = FOOTER_CSS
+		doc.script = ""
+		doc.private = 0
+		doc.flags.ignore_permissions = True
+		if doc.is_new():
+			doc.insert(set_name=FOOTER_BLOCK)
+		else:
+			doc.save()
+	except Exception:
+		frappe.log_error(title="Green Expense: footer block")
+
+
 def fix_desktop_icon():
 	"""v16 only: make sure the Green Expenses desktop tile uses our own icon files."""
 	try:
@@ -74,4 +112,5 @@ def fix_desktop_icon():
 
 def before_uninstall():
 	# Journal Entries created by this app stay in the books (native ERPNext data).
+	frappe.delete_doc("Custom HTML Block", FOOTER_BLOCK, ignore_missing=True, force=True)
 	frappe.clear_cache()
