@@ -26,7 +26,12 @@ else:
 	app_include_icons = ["green_expense/icons/green_expense_icons.svg"]
 
 # Keeps the Green Expenses workspace (chart / cards / counts) live after changes
-app_include_js = ["/assets/green_expense/js/green_expense_live.js"]
+app_include_js = [
+	"/assets/green_expense/js/green_expense_live.js",
+	"/assets/green_expense/js/green_home.js?v=20261214",
+]
+# Arabic marquee on the Home page (shared with the other Green Digitize apps, only one plays)
+app_include_css = ["/assets/green_expense/css/green_home.css?v=20261214"]
 
 # ------------------------------------------------------------------
 # Install / migrate

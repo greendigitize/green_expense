@@ -1,0 +1,11 @@
+/* Replace green_expense with the app folder name (green_einvoicing_fbr or green_expense) */
+@font-face { font-family: "Green Arabic"; font-weight: 700; src: url("/assets/green_expense/fonts/NotoNaskhArabic-700.ttf") format("truetype"); }
+/* Home page marquee (same block in every Green Digitize app; later copies just repeat these rules) */
+.ghm { margin: 0 0 12px; }
+.ghm-box { position: relative; overflow: hidden; height: 24px; border: 1px solid rgba(47, 158, 68, 0.35); border-radius: 4px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08); background: transparent; direction: ltr; }
+.ghm-track { position: absolute; top: 0; left: 0; white-space: nowrap; direction: rtl; line-height: 22px; font-size: 12px; font-weight: 700; color: #1c6b35; font-family: "Green Arabic", "Noto Naskh Arabic", serif; transform: translateX(-100%); animation: ghm-move 34s linear infinite; }
+.ghm-box:hover .ghm-track { animation-play-state: paused; }
+.ghm-track span { display: inline-block; }
+.ghm-star { font-style: normal; color: #d9a21b; margin: 0 14px; font-size: 10px; }
+@keyframes ghm-move { from { left: 0; transform: translateX(-100%); } to { left: 100%; transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .ghm-track { animation: none; transform: none; position: static; text-align: center; } }
