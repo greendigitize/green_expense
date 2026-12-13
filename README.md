@@ -2,58 +2,62 @@
 
 Simple, native-style **Expense management** for **ERPNext v15 and v16**, by Green Digitize.
 
-## What it does
+Record any business expense directly: rent, utilities, fuel, bank charges and so on. Each expense has a vendor, a bill number, an expense head and tax, and posts to the books automatically. The app is for the admin or an authorized person and works alongside HRMS (Employee Expense Claims), whether HRMS is installed before or after it.
 
-- **Expenses** workspace in the left sidebar, with its own icon. It has a line chart (Expense Trend), number cards, Quick Access shortcuts and Reports & Masters cards, laid out like ERPNext's native Selling and Buying workspaces.
-- **Expense Entry** (auto number `EXP-YYYY-#####`) holds 1 to 100+ lines. Each line needs an **Expense Head**; the **Vendor** is mandatory too.
-- **Expense Vendor** is a separate vendor list (it does not mix with ERPNext *Supplier*). A **Miscellaneous** vendor is created on install.
-- **Expense Head** is linked to an **Expense ledger in the Chart of Accounts**. When you leave the account empty, it is created automatically (under *Indirect Expenses*, or under any Expense group you pick).
-- **Tax / no tax** works for any country: pick a native *Purchase Taxes and Charges Template* or add rows yourself (rate % or fixed amount). Each row can be *Add* (VAT/GST input) or *Deduct* (withholding), and *Amounts are Tax Inclusive* is supported.
-- **Bill / Receipt No** and **Bill Date** let you search and filter by the vendor's bill number, and a duplicate bill number shows a warning.
-- **Added By** (user) and **Paid From** (Cash/Bank account) record who added the expense and which account paid it.
-- On **Submit**, a native **Journal Entry** (Cash Entry or Bank Entry) is posted: Dr expense ledgers and taxes, Cr cash/bank. Cancelling the expense cancels that Journal Entry.
-- **Search** works by vendor, bill no, expense head, added by, paid from and date (list filters, global search, reports).
+## Features
+
+- **Green Expenses workspace** in the left sidebar, with its own icon: an Expense Trend line chart, number cards (This Month, This Year, Drafts), Quick Access shortcuts and Reports & Masters, laid out like ERPNext's native workspaces. The page updates itself after every save, submit or cancel.
+- **Expense Entry** (auto number `EXP-YYYY-#####`) holds one line or hundreds.
+  - **Vendor** and an **Expense Head** on every line are mandatory.
+  - **Bill / Receipt No** and **Bill Date** are searchable, and a duplicate bill number gives a warning.
+  - **Added By** records the user; **Paid From** records the Cash or Bank account.
+  - **Cheque / Reference No + Date** are required when paying from a Bank account.
+- **Expense Vendor** is a separate, searchable vendor list that does not mix with ERPNext *Supplier*. A **Miscellaneous** vendor is ready on install.
+- **Expense Head** is linked to an Expense ledger in the **Chart of Accounts**. If you leave the account empty, it is created automatically under *Indirect Expenses* (or under any Expense group you choose). An optional **Monthly Budget** shows the amount spent this month and the balance.
+- **Tax for any country**: use a native *Purchase Taxes and Charges Template* or add rows yourself, with rate % or fixed amount, *Add* (VAT/GST) or *Deduct* (withholding), and tax-inclusive amounts.
+- **Accounting**: on Submit, a native **Journal Entry** (Cash or Bank Entry) is posted: Dr expense and tax accounts, Cr cash/bank. Cancelling the expense cancels the Journal Entry.
+- **Expense Settings** (System Manager / Accounts Manager only):
+  - Bill / receipt photo mandatory before Submit (optional, for all expenses or above an amount)
+  - Approval above a limit, by an approver role (Approve / Reject, with notification)
+  - Monthly budget check: *Warn* or *Stop*
+- **Expense Voucher** print format: green style, amount in words, Prepared / Approved / Received By.
 - **Reports**: *Expense Register* (line-wise) and *Expense Summary* (group by Head, Vendor, Account, Paid From, Added By, Cost Center or Month, with a chart).
 
-## v1.1 additions
-
-- **Expense Settings** (Expenses > Expense Settings) can be changed only by System Manager / Accounts Manager:
-  - The **Bill / Receipt photo** can be made mandatory before Submit (optional), for every expense or only above an amount.
-  - **Approval** can be required above a limit (default 5,000). The approver role (default Accounts Manager) gets *Approve / Reject* buttons, and an approver's own entries are approved when they submit them.
-  - **Monthly budget** check works per Expense Head: *Warn* or *Stop*.
-- **Expense Head > Monthly Budget**: the form shows this month's spent amount and balance.
-- **Cheque / Reference No + Date** fields appear when paying from a Bank account (mandatory there) and are copied to the Journal Entry.
-- **Expense Voucher** print format (green style, amount in words, Prepared / Approved / Received By) is the default print.
-- List view shows *Pending Approval / Approved / Rejected*, and the workspace has a *Pending Approval* shortcut.
-
-## Install (zip)
+## Installation
 
 ```bash
 cd ~/frappe-bench
-unzip -o ~/green_expense.zip -d apps/
-./env/bin/pip install -e apps/green_expense
-sed -i -e '$a\' sites/apps.txt && (grep -qx green_expense sites/apps.txt || echo green_expense >> sites/apps.txt)
-bench --site YOUR_SITE install-app green_expense
+bench get-app https://github.com/greendigitize/green_expense.git --branch main
+bench --site your-site.com install-app green_expense
 bench build --app green_expense
-bench --site YOUR_SITE clear-cache
-bench restart        # production (supervisor) only
+bench --site your-site.com clear-cache
+bench restart
 ```
 
-Then reload the browser with **Ctrl+Shift+R**.
+Replace `your-site.com` with your site name (`ls sites` shows it). Then reload the browser with **Ctrl+Shift+R**.
 
-## Update to a new version
+## Update
 
 ```bash
+cd ~/frappe-bench/apps/green_expense
+git pull
 cd ~/frappe-bench
-rm -rf apps/green_expense && unzip -o ~/green_expense.zip -d apps/
-bench --site YOUR_SITE migrate
+bench --site your-site.com migrate
 bench build --app green_expense
 bench restart
 ```
 
+## Requirements
+
+- ERPNext v15 or v16
+- HRMS is optional; Green Expense works with or without it
+
 ## Permissions
 
-The app uses the native roles: **Accounts User** (create, submit, cancel), **Accounts Manager** and **System Manager** (full).
+Green Expense uses ERPNext's own roles:
+
+- **Accounts User** can create, submit and cancel expenses.
+- **Accounts Manager** and **System Manager** have full access and can change Expense Settings.
 
 ## License
 
