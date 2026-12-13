@@ -29,7 +29,7 @@ Record any business expense directly: rent, utilities, fuel, bank charges and so
 cd ~/frappe-bench
 bench get-app https://github.com/greendigitize/green_expense.git
 bench --site your-site.com install-app green_expense
-bench build --app green_expense
+bench --site your-site-name migrate
 bench --site your-site.com clear-cache
 bench restart
 ```
