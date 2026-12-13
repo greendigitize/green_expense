@@ -1,0 +1,253 @@
+{
+ "app": "green_expense",
+ "charts": [
+  {
+   "chart_name": "Expense Trend",
+   "label": "Expense Trend"
+  }
+ ],
+ "content": "[{\"id\": \"ge-chart01\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Expense Trend\", \"col\": 12}}, {\"id\": \"ge-ncard01\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Expenses This Month\", \"col\": 4}}, {\"id\": \"ge-ncard02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Expenses This Year\", \"col\": 4}}, {\"id\": \"ge-ncard03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Draft Expenses\", \"col\": 4}}, {\"id\": \"ge-spacer1\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ge-header1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Quick Access</b></span>\", \"col\": 12}}, {\"id\": \"ge-short00\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Add Expense\", \"col\": 3}}, {\"id\": \"ge-short01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Entry\", \"col\": 3}}, {\"id\": \"ge-short02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Draft Expenses\", \"col\": 3}}, {\"id\": \"ge-short03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Approval\", \"col\": 3}}, {\"id\": \"ge-short04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Vendor\", \"col\": 3}}, {\"id\": \"ge-short05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Head\", \"col\": 3}}, {\"id\": \"ge-short06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Register\", \"col\": 3}}, {\"id\": \"ge-short07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Expense Summary\", \"col\": 3}}, {\"id\": \"ge-short08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"General Ledger\", \"col\": 3}}, {\"id\": \"ge-spacer2\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"ge-header2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports &amp; Masters</b></span>\", \"col\": 12}}, {\"id\": \"ge-card001\", \"type\": \"card\", \"data\": {\"card_name\": \"Transactions\", \"col\": 4}}, {\"id\": \"ge-card002\", \"type\": \"card\", \"data\": {\"card_name\": \"Masters\", \"col\": 4}}, {\"id\": \"ge-card003\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}]",
+ "creation": "2026-12-13 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "green-expense",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Green Expenses",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Transactions",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Expense Entry",
+   "link_count": 0,
+   "link_to": "Expense Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Masters",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Expense Vendor",
+   "link_count": 0,
+   "link_to": "Expense Vendor",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Expense Head",
+   "link_count": 0,
+   "link_to": "Expense Head",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Chart of Accounts",
+   "link_count": 0,
+   "link_to": "Account",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Expense Settings",
+   "link_count": 0,
+   "link_to": "Expense Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Expense Register",
+   "link_count": 0,
+   "link_to": "Expense Register",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Expense Entry",
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Expense Summary",
+   "link_count": 0,
+   "link_to": "Expense Summary",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "Expense Entry",
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "General Ledger",
+   "link_count": 0,
+   "link_to": "General Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "report_ref_doctype": "GL Entry",
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Journal Entry",
+   "link_count": 0,
+   "link_to": "Journal Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Green Expenses",
+ "name": "Green Expenses",
+ "number_cards": [
+  {
+   "label": "Expenses This Month",
+   "number_card_name": "Expenses This Month"
+  },
+  {
+   "label": "Expenses This Year",
+   "number_card_name": "Expenses This Year"
+  },
+  {
+   "label": "Draft Expenses",
+   "number_card_name": "Draft Expenses"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 7.5,
+ "shortcuts": [
+  {
+   "color": "Green",
+   "doc_view": "New",
+   "label": "Add Expense",
+   "link_to": "Expense Entry",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "format": "{} Submitted",
+   "label": "Expense Entry",
+   "link_to": "Expense Entry",
+   "stats_filter": "{\"docstatus\": 1}",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "format": "{} Draft",
+   "label": "Draft Expenses",
+   "link_to": "Expense Entry",
+   "stats_filter": "{\"docstatus\": 0}",
+   "type": "DocType"
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "format": "{} Pending",
+   "label": "Pending Approval",
+   "link_to": "Expense Entry",
+   "stats_filter": "{\"docstatus\": 0, \"approval_status\": \"Pending Approval\"}",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "format": "{} Active",
+   "label": "Expense Vendor",
+   "link_to": "Expense Vendor",
+   "stats_filter": "{\"disabled\": 0}",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "format": "{} Active",
+   "label": "Expense Head",
+   "link_to": "Expense Head",
+   "stats_filter": "{\"disabled\": 0}",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Expense Register",
+   "link_to": "Expense Register",
+   "report_ref_doctype": "Expense Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "Expense Summary",
+   "link_to": "Expense Summary",
+   "report_ref_doctype": "Expense Entry",
+   "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "label": "General Ledger",
+   "link_to": "General Ledger",
+   "report_ref_doctype": "GL Entry",
+   "type": "Report"
+  }
+ ],
+ "title": "Green Expenses",
+ "type": "Workspace"
+}

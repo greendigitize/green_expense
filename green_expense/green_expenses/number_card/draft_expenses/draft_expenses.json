@@ -1,0 +1,22 @@
+{
+ "color": "#E8A33D",
+ "creation": "2026-12-13 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Expense Entry",
+ "dynamic_filters_json": "[[\"Expense Entry\",\"company\",\"=\",\"frappe.defaults.get_user_default(\\\"Company\\\")\"]]",
+ "filters_json": "[[\"Expense Entry\",\"docstatus\",\"=\",\"0\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Draft Expenses",
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Green Expenses",
+ "name": "Draft Expenses",
+ "owner": "Administrator",
+ "show_percentage_stats": 1,
+ "stats_time_interval": "Monthly",
+ "type": "Document Type"
+}
