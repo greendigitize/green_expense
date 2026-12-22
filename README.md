@@ -16,7 +16,7 @@
 </div>
 <div>
 <p align="center">
-  <img src="./assets/green-digitize-banner.svg" width="100%">
+  <img src="./assets/01-expense-voucher.png" width="100%">
 </p>
 </div>
 
