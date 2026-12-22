@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-13 12:00:00.000000",
+ "description": "Options for the Green Expenses module (admin / authorized users only).",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "attachment_section",
+  "require_attachment",
+  "column_break_1",
+  "attachment_min_amount",
+  "approval_section",
+  "enable_approval",
+  "column_break_2",
+  "approval_limit",
+  "approver_role",
+  "budget_section",
+  "enable_budget_check",
+  "column_break_3",
+  "budget_action"
+ ],
+ "fields": [
+  {
+   "fieldname": "attachment_section",
+   "fieldtype": "Section Break",
+   "label": "Bill / Receipt Photo"
+  },
+  {
+   "default": "0",
+   "fieldname": "require_attachment",
+   "fieldtype": "Check",
+   "label": "Bill / Receipt photo is mandatory before Submit"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "require_attachment",
+   "description": "0 = every expense needs a photo.",
+   "fieldname": "attachment_min_amount",
+   "fieldtype": "Currency",
+   "label": "Only when Grand Total is above"
+  },
+  {
+   "fieldname": "approval_section",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_approval",
+   "fieldtype": "Check",
+   "label": "Approval needed above a limit"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "5000",
+   "depends_on": "enable_approval",
+   "fieldname": "approval_limit",
+   "fieldtype": "Currency",
+   "label": "Approval Limit (Grand Total above)",
+   "mandatory_depends_on": "enable_approval"
+  },
+  {
+   "default": "Accounts Manager",
+   "depends_on": "enable_approval",
+   "description": "Users with this role can Approve / Reject. Their own entries are approved on Submit.",
+   "fieldname": "approver_role",
+   "fieldtype": "Link",
+   "label": "Approver Role",
+   "mandatory_depends_on": "enable_approval",
+   "options": "Role"
+  },
+  {
+   "fieldname": "budget_section",
+   "fieldtype": "Section Break",
+   "label": "Monthly Budget per Expense Head"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_budget_check",
+   "fieldtype": "Check",
+   "label": "Check Monthly Budget of Expense Heads"
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Warn",
+   "depends_on": "enable_budget_check",
+   "description": "Warn = message only. Stop = the entry cannot be submitted.",
+   "fieldname": "budget_action",
+   "fieldtype": "Select",
+   "label": "When budget is crossed",
+   "options": "Warn\nStop"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Green Expenses",
+ "name": "Expense Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
